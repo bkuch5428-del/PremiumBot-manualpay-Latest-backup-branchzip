@@ -1,0 +1,40 @@
+modules = ["python-3.12"]
+[agent]
+expertMode = true
+
+[nix]
+channel = "stable-25_05"
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Start application"
+
+[[workflows.workflow]]
+name = "Start application"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "python main.py"
+
+[workflows.workflow.metadata]
+outputType = "console"
+
+[[ports]]
+localPort = 8080
+externalPort = 80
+
+[userenv]
+
+[userenv.shared]
+SOURCE_CHANNEL_ID = "-1004483132545"
+QR_IMAGE_URL = "https://i.ibb.co/dsc6Qxmm/IMG-20260705-WA0000.jpg"
+MONGODB_URI = "mongodb+srv://bobby2606:bobby2606@bobby2606.d1sumy8.mongodb.net/?appName=Bobby2606"
